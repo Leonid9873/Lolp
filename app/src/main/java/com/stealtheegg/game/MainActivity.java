@@ -10,6 +10,7 @@ import android.view.WindowManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
@@ -28,7 +29,7 @@ public class MainActivity extends Activity {
         }
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#2B1D6E"));
+        web.setBackgroundColor(Color.parseColor("#07040F"));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setHapticFeedbackEnabled(false);
         web.setOnLongClickListener(new View.OnLongClickListener() {
@@ -70,6 +71,17 @@ public class MainActivity extends Activity {
         if (hasFocus) {
             hideSystemUi();
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web == null) { super.onBackPressed(); return; }
+        web.evaluateJavascript("(window.__pdBack?window.__pdBack():false)", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String v) {
+                if (!"true".equals(v)) finish();
+            }
+        });
     }
 
     @Override
