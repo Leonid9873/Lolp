@@ -7,7 +7,7 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.pulsedash.game'
+        applicationId 'com.abuz.game'
         minSdk 24
         targetSdk 34
         versionCode 1

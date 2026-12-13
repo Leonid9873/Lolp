@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [dash]
+    branches: [abuse]
   workflow_dispatch:
 
 permissions:
@@ -28,13 +28,13 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pulse-dash-apk
+          name: abuz-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK as a release (direct download, no zip)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk pulse-dash.apk
-          gh release delete dash --yes --cleanup-tag || true
-          gh release create dash pulse-dash.apk --target "${{ github.sha }}" --title "Pulse Dash" --notes "Сборка игры «Pulse Dash». Скачайте pulse-dash.apk и установите." 
+          cp app/build/outputs/apk/debug/app-debug.apk abuz.apk
+          gh release delete abuse --yes --cleanup-tag || true
+          gh release create abuse abuz.apk --target "${{ github.sha }}" --title "Абъюз 3000" --notes "Сборка игры «Абъюз-симулятор 3000». Скачайте abuz.apk и установите." 
