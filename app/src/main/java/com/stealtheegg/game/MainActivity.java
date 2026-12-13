@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
         }
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#2A0A4A"));
+        web.setBackgroundColor(Color.parseColor("#0B1018"));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setHapticFeedbackEnabled(false);
         web.setOnLongClickListener(new View.OnLongClickListener() {
