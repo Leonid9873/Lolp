@@ -408,7 +408,7 @@ function makeSoldier(team){
   if(team==='CT'){head.add(bx(.35,.15,.35,P_.helm,0,.15,0),bx(.33,.05,.4,P_.helm,0,.1,-.02),bx(.1,.05,.02,P_.acc,0,.16,-.18))}
   else{head.add(bx(.32,.19,.32,0x3a3226,0,.14,0),bx(.31,.15,.3,0x1d1d1d,0,-.06,.01),bx(.2,.05,.02,0x16181d,0,.02,-.16))}
   g.add(head);
-  const arm=(x)=>{const a=new THREE.Group();a.position.set(x,1.5,0);a.rotation.x=-1.25;a.add(bx(.15,.62,.17,P_.shirt,0,-.3,0),bx(.13,.13,.13,SKIN,0,-.64,0));g.add(a);return a};
+  const arm=(x)=>{const a=new THREE.Group();a.position.set(x,1.5,0);a.rotation.x=1.25;a.add(bx(.15,.62,.17,P_.shirt,0,-.3,0),bx(.13,.13,.13,SKIN,0,-.64,0));g.add(a);return a};
   const armL=arm(-.4),armR=arm(.4);armL.rotation.z=.25;armR.rotation.z=-.25;
   const gun=new THREE.Group();gun.position.set(.02,1.22,-.42);gun.add(bx(.08,.12,.78,0x1d2026,0,0,0),bx(.05,.18,.1,0x1d2026,0,-.13,.05),bx(.04,.04,.28,0x555b64,0,.02,-.5));g.add(gun);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(.55,.55),FLASHMAT);fl.position.set(.02,1.23,-1.0);fl.visible=false;g.add(fl);
